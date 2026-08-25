@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Booking {
+  id             String   @id @default(cuid())
+  serviceType    String
+  frequency      String
+  squareFeet     Int
+  bedrooms       Int
+  bathrooms      Int
+  addOns         String
+  scheduledFor   DateTime
+  customerName   String
+  customerEmail  String
+  customerPhone  String
+  addressLine1   String
+  addressLine2   String?
+  city           String
+  state          String
+  postalCode     String
+  notes          String?
+  quotedCents    Int
+  paymentStatus  String   @default("pending")
+  stripeSessionId String? @unique
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  reviews        Review[]
+}
+
+model Review {
+  id           String   @id @default(cuid())
+  bookingId    String?
+  booking      Booking? @relation(fields: [bookingId], references: [id])
+  customerName String
+  rating       Int
+  serviceType  String?
+  comment      String
+  published    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}
